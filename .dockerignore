@@ -1,0 +1,12 @@
+.git
+.gitignore
+node_modules
+dist
+dist-server
+data
+.env
+.env.*
+!.env.example
+artifacts
+generated-images
+*.log
