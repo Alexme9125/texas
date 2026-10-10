@@ -1,0 +1,27 @@
+services:
+  river:
+    build: .
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3001"
+      HOST: 0.0.0.0
+      DATA_DIR: /app/data
+      TRUST_PROXY: "${TRUST_PROXY:-false}"
+    ports:
+      - "${RIVER_PORT:-3001}:3001"
+    volumes:
+      - river-data:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3001/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  river-data:
