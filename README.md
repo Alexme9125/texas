@@ -52,4 +52,4 @@ npm run test:visual
 
 ## 数据与许可
 
-账号资料、匿名会话和已结算余额保存在 `DATA_DIR/river.sqlite`（默认 `./data`）；房间和进行中的手牌只保存在内存中。项目沿用仓库中的 MIT 许可证，详见 [LICENSE](LICENSE)。
+账号资料、匿名会话和已结算余额保存在 `DATA_DIR/river.sqlite`（默认 `./data`）；房间和进行中的手牌只保存在内存中。项目采用 GNU GPL v3（仅限第 3 版），详见 [LICENSE](LICENSE)。
